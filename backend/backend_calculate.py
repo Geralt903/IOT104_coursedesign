@@ -98,6 +98,7 @@ def calculate_thermal_comfort(sensor_data: dict, user_settings: dict = None):
     # ==================== 返回结果 ====================
     return {
         "QL": round(QL, 2),
+        "limit_2": round(limit_2, 2),  # 新增：返回边界值供外部做比例调节
         "category": category,
         "env_temp": round(env_temp, 2),
         "humidity": round(env_wet, 2),
