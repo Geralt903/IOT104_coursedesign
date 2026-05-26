@@ -8,6 +8,12 @@ export default {
   greetingDefault: "当前睡眠环境完美",
   messageDefault: "各项环境数据都在舒适范围内，祝您好梦。",
   acTargetTemp: "智能空调设定温度",
+  
+  // Category mapping
+  category_COMFORT_CLASS_1: "I类(最舒适)",
+  category_COMFORT_CLASS_2: "II类(可接受)",
+  category_HOT_WARNING: "偏热预警(需降温)",
+  category_COLD_WARNING: "偏冷预警(需升温)",
 
   // ComfortChart
   thermalComfort: "热舒适度监测",

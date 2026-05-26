@@ -1,35 +1,46 @@
 import React from 'react';
 import { User } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import bannerImage from '../assets/banner.png';
 
 const Header = ({ status, onOpenSettings, userName }) => {
   const { t } = useLanguage();
+  
+  // Directly map the backend ENUM code to the translation key
+  const getTranslatedCategory = (categoryCode) => {
+    if (!categoryCode) return t('greetingDefault');
+    const safeKey = `category_${categoryCode}`;
+    return t(safeKey) !== safeKey ? t(safeKey) : categoryCode;
+  };
+
   return (
     <div className="relative w-full pb-8">
-      {/* Top Bar with Settings Icon */}
-      <div className="flex justify-end p-4">
-        <button
-          onClick={onOpenSettings}
-          className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center shadow-sm hover:bg-blue-200 transition-colors cursor-pointer"
-          aria-label="User Settings"
-        >
-          <User className="w-6 h-6 text-blue-600" />
-        </button>
+      {/* Full width hero banner */}
+      <div className="w-full h-48 relative">
+        <img src={bannerImage} alt="Bedroom Banner" className="w-full h-full object-cover object-center" />
+        {/* Top Bar with Settings Icon overlaid on banner */}
+        <div className="absolute top-0 right-0 p-4 z-10">
+          <button
+            onClick={onOpenSettings}
+            className="w-12 h-12 bg-white/50 backdrop-blur-md rounded-full flex items-center justify-center shadow-sm hover:bg-white/70 transition-colors cursor-pointer"
+            aria-label="User Settings"
+          >
+            <User className="w-6 h-6 text-slate-700" />
+          </button>
+        </div>
+        {/* Soft gradient fade into content */}
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-brand-bg to-transparent pointer-events-none"></div>
       </div>
 
-      {/* Hero & Status */}
-      <div className="flex flex-col items-center px-6">
-        {/* Placeholder for Hero Image */}
-        <div className="w-48 h-48 mb-6 bg-brand-mint/30 rounded-[3rem] flex items-center justify-center shadow-sm">
-           <span className="text-6xl" role="img" aria-label="sleeping face">😴</span> 
-        </div>
+      {/* Status Content */}
+      <div className="flex flex-col items-center px-6 -mt-4 relative z-10">
         
         <div className="flex flex-col items-center justify-center pt-2">
           <p className="text-slate-400 font-medium text-sm mb-1">
             Hi, {userName || 'User'}
           </p>
           <h1 className="text-2xl font-bold text-slate-800 mb-8 text-center leading-tight max-w-sm px-4">
-            {status?.greeting || t('greetingDefault')}
+            {getTranslatedCategory(status?.greeting)}
           </h1>
         </div>
 

@@ -84,7 +84,7 @@ class MQTTHandler:
         adjusted = False
         led_cmd = "ok"
         
-        if category == "偏热预警(需降温)":
+        if category == "HOT_WARNING":
             led_cmd = "hot"
             if not in_cooldown:
                 ratio = abs(QL) / limit_2
@@ -93,7 +93,7 @@ class MQTTHandler:
                 adjusted = True
                 print(f"Hot warning! Ratio: {ratio:.2f}x. AC down {step}C -> {self.virtual_ac_temp}C")
                 
-        elif category == "偏冷预警(需升温)":
+        elif category == "COLD_WARNING":
             led_cmd = "cold"
             if not in_cooldown:
                 ratio = abs(QL) / limit_2

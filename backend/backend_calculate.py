@@ -87,13 +87,13 @@ def calculate_thermal_comfort(sensor_data: dict, user_settings: dict = None):
     limit_2 = 3.24 / human_surface
 
     if -limit_1 <= QL <= limit_1:
-        category = "I类(最舒适)"
+        category = "COMFORT_CLASS_1"
     elif -limit_2 <= QL <= limit_2:
-        category = "II类(推荐舒适)"
+        category = "COMFORT_CLASS_2"
     elif QL > limit_2:
-        category = "偏热预警(需降温)"
+        category = "HOT_WARNING"
     else:
-        category = "偏冷预警(需升温)"
+        category = "COLD_WARNING"
 
     # ==================== 返回结果 ====================
     return {

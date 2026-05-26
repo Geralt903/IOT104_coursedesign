@@ -8,6 +8,12 @@ export default {
   greetingDefault: "Sleep environment is perfect",
   messageDefault: "All environmental data is within the comfort zone. Sweet dreams.",
   acTargetTemp: "AC Target Temp",
+  
+  // Category mapping
+  category_COMFORT_CLASS_1: "Class I (Optimal)",
+  category_COMFORT_CLASS_2: "Class II (Acceptable)",
+  category_HOT_WARNING: "Hot Warning (Cooling)",
+  category_COLD_WARNING: "Cold Warning (Heating)",
 
   // ComfortChart
   thermalComfort: "Thermal Comfort",
