@@ -74,8 +74,7 @@ def calculate_thermal_comfort(sensor_data: dict, user_settings: dict = None):
     C_R = (1 - alpha) * (skin_temp - t_o) / (R_cl + 1 / (f_cl * h))
 
     d = 0.2 if mattress == 1 else 0.05
-    t_sk2 = 35.4
-    E_cond = k * alpha * (t_sk2 - env_temp) / d
+    E_cond = k * alpha * (back_temp - env_temp) / d
 
     q_skin = E_d + C_R + E_cond
 
@@ -84,14 +83,17 @@ def calculate_thermal_comfort(sensor_data: dict, user_settings: dict = None):
     QL = M - q_brea - q_skin
 
     # ==================== 舒适度分类 ====================
-    if -1.3 <= QL <= 1.3:
+    limit_1 = 1.3 / human_surface
+    limit_2 = 3.24 / human_surface
+
+    if -limit_1 <= QL <= limit_1:
         category = "I类(最舒适)"
-    elif -3.3 <= QL <= 3.3:
+    elif -limit_2 <= QL <= limit_2:
         category = "II类(推荐舒适)"
-    elif -6.6 <= QL <= 6.6:
-        category = "III类(勉强接受)"
+    elif QL > limit_2:
+        category = "偏热预警(需降温)"
     else:
-        category = "IV类(不舒适)"
+        category = "偏冷预警(需升温)"
 
     # ==================== 返回结果 ====================
     return {
