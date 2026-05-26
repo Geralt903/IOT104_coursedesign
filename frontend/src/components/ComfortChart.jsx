@@ -27,6 +27,24 @@ const ComfortChart = ({ data, optimalLimit = 0.5, acceptableLimit = 1.0 }) => {
     return [minTime, maxTime + buffer];
   }, [data]);
 
+  const renderCustomDot = (props) => {
+    const { cx, cy, index } = props;
+    if (index === data.length - 1) {
+      return (
+        <circle 
+          key={`dot-${index}`} 
+          cx={cx} 
+          cy={cy} 
+          r={7} 
+          fill="#0f172a" 
+          stroke="#fff" 
+          strokeWidth={2.5} 
+        />
+      );
+    }
+    return null;
+  };
+
   return (
     <div className="w-[calc(100%+2rem)] -mx-4 mb-8 mt-4">
       <div className="h-48 w-full relative">
@@ -60,9 +78,9 @@ const ComfortChart = ({ data, optimalLimit = 0.5, acceptableLimit = 1.0 }) => {
               type="monotone"
               dataKey="load"
               stroke="#0f172a"
-              strokeWidth={3}
-              dot={{ fill: '#0f172a', strokeWidth: 0, r: 4 }}
-              activeDot={{ r: 8, fill: '#0f172a', stroke: '#fff', strokeWidth: 2 }}
+              strokeWidth={3.5}
+              dot={renderCustomDot}
+              activeDot={false}
               isAnimationActive={false}
             />
           </LineChart>
