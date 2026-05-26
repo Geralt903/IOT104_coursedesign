@@ -89,6 +89,7 @@ async def get_comfort(
             sensor_data=mqtt_handler.latest_data,
             user_settings=user_settings
         )
+        comfort["ac_target_temp"] = mqtt_handler.virtual_ac_temp
         return comfort
     return {"category": "等待数据中...", "message": "数据不足"}
 

@@ -103,6 +103,8 @@ def calculate_thermal_comfort(sensor_data: dict, user_settings: dict = None):
         "env_temp": round(env_temp, 2),
         "humidity": round(env_wet, 2),
         "skin_temp": round(skin_temp, 2),
+        "core_temp": round(core_temp, 2),
+        "back_temp": round(back_temp, 2),
         "q_brea": round(q_brea, 2),
         "q_skin": round(q_skin, 2),
     }
