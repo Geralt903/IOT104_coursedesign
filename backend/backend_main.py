@@ -30,25 +30,25 @@ async def startup_event():
     mqtt_handler = MQTTHandler()
     thread = threading.Thread(target=mqtt_handler.start, daemon=True)
     thread.start()
-    print(f"🚀 后端启动成功！端口: {PORT}")
+    print(f"Backend started successfully! Port: {PORT}")
 
     print("\n" + "="*70)
-    print("📋 智能睡眠温控后端 - 可用地址")
+    print("Smart Sleep Temp Control Backend - Available APIs")
     print("="*70)
     base = f"http://localhost:{PORT}"
-    print(f"首页                  → {base}/")
-    print(f"最新传感器数据+舒适度 → {base}/api/latest")
-    print(f"热舒适度专用接口       → {base}/api/comfort")
-    print(f"历史温度记录           → {base}/api/history")
-    print(f"手动控制 LED           → POST {base}/api/led")
-    print(f"手动控制点阵屏         → POST {base}/api/display")
+    print(f"Index                  -> {base}/")
+    print(f"Latest Sensor Data     -> {base}/api/latest")
+    print(f"Comfort Calculation    -> {base}/api/comfort")
+    print(f"History Records        -> {base}/api/history")
+    print(f"Manual LED Control     -> POST {base}/api/led")
+    print(f"Manual Display Control -> POST {base}/api/display")
     print("="*70)
 
 
 # ==================== 路由 ====================
 @app.get("/")
 async def root():
-    return {"message": "✅ 智能睡眠温控后端运行正常！", "status": "running"}
+    return {"message": "Smart Sleep Temp Control Backend is running!", "status": "running"}
 
 
 @app.get("/api/latest")

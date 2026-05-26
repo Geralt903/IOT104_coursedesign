@@ -28,17 +28,17 @@ class MQTTHandler:
         try:
             self.client.connect(BROKER, PORT, 60)
             self.client.loop_start()
-            print("🚀 MQTT 客户端正在连接...")
+            print("MQTT Client is connecting...")
         except Exception as e:
-            print("❌ MQTT 连接失败:", e)
+            print("MQTT Connection failed:", e)
 
     def on_connect(self, client, userdata, flags, rc):
         if rc == 0:
-            print("✅ MQTT 连接成功！")
+            print("MQTT Connected successfully!")
             client.subscribe("sleep/device/data")
             client.subscribe("sleep/device/event")
         else:
-            print(f"❌ MQTT 连接失败，错误码: {rc}")
+            print(f"MQTT Connection failed, error code: {rc}")
 
     def on_message(self, client, userdata, msg):
         try:
@@ -55,12 +55,12 @@ class MQTTHandler:
                 self.latest_data = record
                 self.history.append(record)
                 
-                print(f"📡 收到数据 → core_temp: {data.get('core_temp')} | 历史记录: {len(self.history)} 条")
+                print(f"Data received -> core_temp: {data.get('core_temp')} | History count: {len(self.history)}")
                 
                 self.auto_control_loop(data)
                 
         except Exception as e:
-            print("❌ 数据解析失败:", e)
+            print("Data parsing failed:", e)
 
     def auto_control_loop(self, data):
         """自动控制循环：计算舒适度 -> 比例调节虚拟空调 -> 下发硬件"""
@@ -87,7 +87,7 @@ class MQTTHandler:
                 step = 2 if ratio > 1.5 else 1
                 self.virtual_ac_temp -= step
                 adjusted = True
-                print(f"🔥 偏热预警! 超标比例 {ratio:.2f}倍. 空调调低 {step}度 -> {self.virtual_ac_temp}度")
+                print(f"Hot warning! Ratio: {ratio:.2f}x. AC down {step}C -> {self.virtual_ac_temp}C")
                 
         elif category == "偏冷预警(需升温)":
             led_cmd = "cold"
@@ -96,7 +96,7 @@ class MQTTHandler:
                 step = 2 if ratio > 1.5 else 1
                 self.virtual_ac_temp += step
                 adjusted = True
-                print(f"❄️ 偏冷预警! 超标比例 {ratio:.2f}倍. 空调调高 {step}度 -> {self.virtual_ac_temp}度")
+                print(f"Cold warning! Ratio: {ratio:.2f}x. AC up {step}C -> {self.virtual_ac_temp}C")
                 
         else:
             led_cmd = "ok" # I类 或 II类
