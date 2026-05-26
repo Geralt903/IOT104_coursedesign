@@ -71,6 +71,10 @@ class MQTTHandler:
         QL = comfort_result.get("QL", 0)
         limit_2 = comfort_result.get("limit_2", 3.24)
         category = comfort_result.get("category", "未知")
+
+        # 打印状态带算出来的 L
+        print(f"[{time.strftime('%H:%M:%S')}] CoreTemp: {data.get('core_temp')} | L={QL:.2f} | Category: {category} | AC Target: {self.virtual_ac_temp}°C")
+        
         
         # 2. 检查 30秒 冷却期
         current_time = time.time()
